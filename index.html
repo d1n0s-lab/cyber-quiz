@@ -16,6 +16,9 @@
       --accent-2: #22c55e;
       --danger: #ef4444;
       --warn: #f59e0b;
+      --gold: #facc15;
+      --silver: #cbd5e1;
+      --bronze: #d97706;
       --border: rgba(255,255,255,0.1);
     }
     * { box-sizing: border-box; }
@@ -27,7 +30,12 @@
       min-height: 100vh;
       padding: 16px;
     }
-    .app { max-width: 860px; margin: 0 auto; }
+    /* Copy-paste hamma joyda, ayniqsa input/login/parolda yoqilgan */
+    input, textarea, select, body {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+    }
+    .app { max-width: 900px; margin: 0 auto; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -72,6 +80,22 @@
       background: rgba(56,189,248,0.15);
       color: var(--accent);
     }
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .podium-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .podium-1 { border-color: var(--gold); }
+    .podium-2 { border-color: var(--silver); }
+    .podium-3 { border-color: var(--bronze); }
+    .rank-tag { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
     .timer {
       font-size: 18px;
       font-weight: 800;
@@ -118,11 +142,11 @@
       <div class="row" style="margin-bottom:10px;">
         <div style="flex:1; min-width:200px;">
           <label>Ism</label>
-          <input id="inpFirstName" placeholder="Masalan: Azizbek" />
+          <input id="inpFirstName" placeholder="Masalan: Azizbek" onpaste="return true" oncopy="return true" />
         </div>
         <div style="flex:1; min-width:200px;">
           <label>Familiya</label>
-          <input id="inpLastName" placeholder="Masalan: Karimov" />
+          <input id="inpLastName" placeholder="Masalan: Karimov" onpaste="return true" oncopy="return true" />
         </div>
       </div>
       <button class="success" id="btnStartQuiz">Testni boshlash</button>
@@ -162,11 +186,11 @@
       <div class="row" style="margin-bottom:10px;">
         <div style="flex:1; min-width:200px;">
           <label>Login</label>
-          <input id="adminLogin" autocomplete="off" />
+          <input id="adminLogin" type="text" autocomplete="username" spellcheck="false" onpaste="return true" oncopy="return true" oncut="return true" />
         </div>
         <div style="flex:1; min-width:200px;">
           <label>Parol</label>
-          <input id="adminPass" type="password" autocomplete="off" />
+          <input id="adminPass" type="password" autocomplete="current-password" spellcheck="false" onpaste="return true" oncopy="return true" oncut="return true" />
         </div>
       </div>
       <button id="btnAdminLogin">Kirish</button>
@@ -184,6 +208,9 @@
         </div>
       </div>
 
+      <h3>Top 3 g‘oliblar (1-omil: to‘g‘ri javob, 2-omil: vaqt)</h3>
+      <div class="podium" id="top3Podium"></div>
+
       <h3>Yangi savol qo‘shish</h3>
       <div class="row" style="margin-bottom:8px;">
         <select id="newLevel" style="max-width:180px;">
@@ -191,13 +218,13 @@
           <option value="medium">Medium (20s)</option>
           <option value="hard">Hard (25s)</option>
         </select>
-        <input id="newQ" placeholder="Savol matni" style="flex:1;" />
+        <input id="newQ" placeholder="Savol matni" style="flex:1;" onpaste="return true" oncopy="return true" />
       </div>
       <div class="row" style="margin-bottom:8px;">
-        <input id="opt0" placeholder="Variant 1" />
-        <input id="opt1" placeholder="Variant 2" />
-        <input id="opt2" placeholder="Variant 3" />
-        <input id="opt3" placeholder="Variant 4" />
+        <input id="opt0" placeholder="Variant 1" onpaste="return true" oncopy="return true" />
+        <input id="opt1" placeholder="Variant 2" onpaste="return true" oncopy="return true" />
+        <input id="opt2" placeholder="Variant 3" onpaste="return true" oncopy="return true" />
+        <input id="opt3" placeholder="Variant 4" onpaste="return true" oncopy="return true" />
       </div>
       <div class="row" style="margin-bottom:18px;">
         <select id="correctIdx" style="max-width:220px;">
@@ -233,15 +260,16 @@
         </table>
       </div>
 
-      <h3>Natijalar jadvali</h3>
+      <h3>Barcha natijalar jadvali</h3>
       <div style="overflow-x:auto; margin-bottom:18px;">
         <table>
           <thead>
             <tr>
-              <th>#</th>
+              <th>O‘rin</th>
               <th>Xodim</th>
               <th>TG ID</th>
-              <th>Ball</th>
+              <th>Ishlagani / Ball</th>
+              <th>Vaqt</th>
               <th>Sana / Vaqt</th>
             </tr>
           </thead>
@@ -313,6 +341,14 @@
         .replace(/"/g, "&quot;");
     }
 
+    function formatDuration(sec) {
+      const s = Number(sec);
+      if (!Number.isFinite(s) || s < 0) return "—";
+      const mins = Math.floor(s / 60);
+      const rem = (s % 60).toFixed(1).replace(/\.0$/, "");
+      return mins > 0 ? `${mins}m ${rem}s` : `${rem}s`;
+    }
+
     function getDeviceId() {
       let id = localStorage.getItem(STORAGE_KEYS.deviceId);
       if (!id) {
@@ -333,6 +369,8 @@
     let qIdx = 0;
     let score = 0;
     let totalAnswered = 0;
+    let totalTimeSpentSec = 0;
+    let questionStartTime = 0;
     let timerInterval = null;
     let transitionInterval = null;
 
@@ -379,6 +417,19 @@
       );
     }
 
+    function sortResults(results) {
+      return [...results].sort((a, b) => {
+        // 1-omil: to'g'ri javoblar soni (yuqori -> past)
+        if ((b.score || 0) !== (a.score || 0)) {
+          return (b.score || 0) - (a.score || 0);
+        }
+        // 2-omil: vaqt (kam vaqt sarflagan -> yuqori)
+        const timeA = Number.isFinite(Number(a.durationSec)) ? Number(a.durationSec) : Number.POSITIVE_INFINITY;
+        const timeB = Number.isFinite(Number(b.durationSec)) ? Number(b.durationSec) : Number.POSITIVE_INFINITY;
+        return timeA - timeB;
+      });
+    }
+
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
       const first = document.getElementById("inpFirstName").value.trim();
       const last = document.getElementById("inpLastName").value.trim();
@@ -416,6 +467,7 @@
       qIdx = 0;
       score = 0;
       totalAnswered = 0;
+      totalTimeSpentSec = 0;
       startLevel(levelIdx);
     });
 
@@ -435,6 +487,13 @@
       renderQuestion(questions);
     }
 
+    function recordQuestionTime(maxSec) {
+      if (!questionStartTime) return;
+      const elapsed = Math.min((Date.now() - questionStartTime) / 1000, maxSec);
+      totalTimeSpentSec += Math.max(0, elapsed);
+      questionStartTime = 0;
+    }
+
     function renderQuestion(levelQuestions) {
       clearTimers();
       const level = LEVELS[levelIdx];
@@ -444,6 +503,9 @@
         else finishQuiz();
         return;
       }
+
+      const maxSec = LEVEL_TIMERS[level];
+      questionStartTime = Date.now();
 
       document.getElementById("quizLevelBadge").textContent = level.toUpperCase();
       document.getElementById("quizProgress").textContent = `${qIdx + 1} / ${levelQuestions.length}`;
@@ -456,6 +518,7 @@
         btn.className = "option";
         btn.textContent = opt;
         btn.addEventListener("click", () => {
+          recordQuestionTime(maxSec);
           totalAnswered++;
           if (i === qObj.correct) score++;
           nextQuestion(levelQuestions);
@@ -463,7 +526,7 @@
         optsEl.appendChild(btn);
       });
 
-      let left = LEVEL_TIMERS[level];
+      let left = maxSec;
       const timerEl = document.getElementById("quizTimer");
       timerEl.textContent = `${left}s`;
 
@@ -472,6 +535,7 @@
         timerEl.textContent = `${left}s`;
         if (left <= 0) {
           clearInterval(timerInterval);
+          recordQuestionTime(maxSec);
           totalAnswered++;
           nextQuestion(levelQuestions);
         }
@@ -507,6 +571,7 @@
 
     function finishQuiz() {
       clearTimers();
+      const durationSec = Number(totalTimeSpentSec.toFixed(1));
       const results = loadJson(STORAGE_KEYS.results, []);
       const record = {
         attemptId: currentAttemptId,
@@ -514,6 +579,7 @@
         tgUserId: currentUser.tgUserId,
         score,
         total: totalAnswered,
+        durationSec,
         date: new Date().toLocaleString("uz-UZ")
       };
 
@@ -524,7 +590,7 @@
 
       showScreen("result");
       document.getElementById("resultSummary").textContent =
-        `${record.name} — Natija: ${record.score} / ${record.total}`;
+        `${record.name} — To‘g‘ri javob: ${record.score} / ${record.total} | Sarflangan vaqt: ${formatDuration(record.durationSec)}`;
 
       const tgStatus = document.getElementById("tgSendStatus");
       if (tg && typeof tg.sendData === "function") {
@@ -606,16 +672,25 @@
 
     document.getElementById("btnExportCsv").addEventListener("click", () => {
       if (!isAdminAuthenticated) return;
-      const results = loadJson(STORAGE_KEYS.results, []);
-      const headers = ["ID", "Xodim", "Telegram ID", "Ball", "Jami savol", "Sana / Vaqt"];
+      const sorted = sortResults(loadJson(STORAGE_KEYS.results, []));
+      const headers = ["O‘rin", "Xodim", "Telegram ID", "Ball", "Jami savol", "Vaqt (soniya)", "Sana / Vaqt"];
       const sep = ";";
       const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
       const rows = [
         headers.map(escapeCsv).join(sep),
-        ...results.map((r, i) =>
-          [i + 1, r.name, r.tgUserId, r.score, r.total, r.date].map(escapeCsv).join(sep)
-        )
+        ...sorted.map((r, i) => {
+          const rankLabel = i < 3 ? `${i + 1}-o‘rin` : "—";
+          return [
+            rankLabel,
+            r.name,
+            r.tgUserId,
+            r.score,
+            r.total,
+            Number.isFinite(Number(r.durationSec)) ? r.durationSec : "",
+            r.date
+          ].map(escapeCsv).join(sep);
+        })
       ];
 
       const csvContent = "\uFEFF" + rows.join("\r\n");
@@ -674,16 +749,49 @@
       if (!isAdminAuthenticated) return;
       renderQuestionsTable();
 
-      const results = loadJson(STORAGE_KEYS.results, []);
+      const sorted = sortResults(loadJson(STORAGE_KEYS.results, []));
+
+      // Top 3 podium
+      const podiumEl = document.getElementById("top3Podium");
+      podiumEl.innerHTML = "";
+      const topLabels = [
+        { cls: "podium-1", title: "1-o‘rin" },
+        { cls: "podium-2", title: "2-o‘rin" },
+        { cls: "podium-3", title: "3-o‘rin" }
+      ];
+      topLabels.forEach((meta, idx) => {
+        const r = sorted[idx];
+        const card = document.createElement("div");
+        card.className = `podium-card ${meta.cls}`;
+        if (r) {
+          card.innerHTML = `
+            <div class="rank-tag">${meta.title}</div>
+            <div><b>${escapeHtml(r.name)}</b></div>
+            <div style="color:var(--muted); font-size:13px; margin-top:4px;">
+              To‘g‘ri: <b>${escapeHtml(r.score)} / ${escapeHtml(r.total)}</b> • Vaqt: <b>${formatDuration(r.durationSec)}</b>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="rank-tag">${meta.title}</div>
+            <div style="color:var(--muted); font-size:13px;">Hali natija yo‘q</div>
+          `;
+        }
+        podiumEl.appendChild(card);
+      });
+
+      // Full results table (1-3 highlighted, others show score / total)
       const tbody = document.getElementById("resultsBody");
       tbody.innerHTML = "";
-      results.forEach((r, i) => {
+      sorted.forEach((r, i) => {
+        const rankCell = i < 3 ? `<b>${i + 1}-o‘rin</b>` : "—";
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>${i + 1}</td>
+          <td>${rankCell}</td>
           <td>${escapeHtml(r.name)}</td>
           <td>${escapeHtml(r.tgUserId)}</td>
           <td>${escapeHtml(r.score)} / ${escapeHtml(r.total)}</td>
+          <td>${formatDuration(r.durationSec)}</td>
           <td>${escapeHtml(r.date)}</td>
         `;
         tbody.appendChild(tr);
