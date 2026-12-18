@@ -7,113 +7,48 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #121c31;
-      --card-2: #182540;
-      --text: #e6edf7;
-      --muted: #9fb0cc;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --gold: #facc15;
-      --silver: #cbd5e1;
-      --bronze: #d97706;
+      --bg: #0b1220; --card: #121c31; --card-2: #182540; --text: #e6edf7;
+      --muted: #9fb0cc; --accent: #38bdf8; --accent-2: #22c55e; --danger: #ef4444;
+      --warn: #f59e0b; --gold: #facc15; --silver: #cbd5e1; --bronze: #d97706;
       --border: rgba(255,255,255,0.1);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(160deg, #070c16, var(--bg));
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(160deg, #070c16, var(--bg)); color: var(--text);
+      min-height: 100vh; padding: 16px;
     }
-    /* Copy-paste hamma joyda, ayniqsa input/login/parolda yoqilgan */
-    input, textarea, select, body {
-      -webkit-user-select: text !important;
-      user-select: text !important;
-    }
+    input, textarea, select, body { -webkit-user-select: text !important; user-select: text !important; }
     .app { max-width: 900px; margin: 0 auto; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
-      margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.35); margin-bottom: 14px;
     }
     h1, h2, h3 { margin: 0 0 10px; }
     p { color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .space-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 14px;
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 14px;
     }
     button {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--accent);
-      color: #04101c;
-      transition: transform .08s ease;
+      padding: 10px 16px; border-radius: 10px; border: none; font-weight: 600;
+      cursor: pointer; background: var(--accent); color: #04101c;
     }
-    button:active { transform: scale(0.98); }
     button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
     button.success { background: var(--accent-2); color: #052010; }
     button.danger { background: var(--danger); color: #fff; }
     .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(56,189,248,0.15);
-      color: var(--accent);
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; background: rgba(56,189,248,0.15); color: var(--accent);
     }
-    .podium {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .podium-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .podium-1 { border-color: var(--gold); }
-    .podium-2 { border-color: var(--silver); }
-    .podium-3 { border-color: var(--bronze); }
+    .podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .podium-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .podium-1 { border-color: var(--gold); } .podium-2 { border-color: var(--silver); } .podium-3 { border-color: var(--bronze); }
     .rank-tag { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-    .timer {
-      font-size: 18px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(245,158,11,0.15);
-      color: var(--warn);
-    }
-    .option {
-      display: block;
-      width: 100%;
-      text-align: left;
-      margin-bottom: 10px;
-      padding: 13px 14px;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .timer { font-size: 18px; font-weight: 800; padding: 6px 12px; border-radius: 10px; background: rgba(245,158,11,0.15); color: var(--warn); }
+    .option { display: block; width: 100%; text-align: left; margin-bottom: 10px; padding: 13px 14px; background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
     .option:hover { border-color: var(--accent); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
@@ -135,75 +70,55 @@
       </div>
     </div>
 
-    <!-- REGISTRATION -->
     <div class="card" id="screenRegister">
       <h2>Ro‘yxatdan o‘tish</h2>
       <p>Har bir xodim testni faqat <b>1 marta</b> topshira oladi. Bosqichlar: Easy (15s) → Medium (20s) → Hard (25s).</p>
       <div class="row" style="margin-bottom:10px;">
-        <div style="flex:1; min-width:200px;">
-          <label>Ism</label>
-          <input id="inpFirstName" placeholder="Masalan: Azizbek" onpaste="return true" oncopy="return true" />
-        </div>
-        <div style="flex:1; min-width:200px;">
-          <label>Familiya</label>
-          <input id="inpLastName" placeholder="Masalan: Karimov" onpaste="return true" oncopy="return true" />
-        </div>
+        <div style="flex:1; min-width:200px;"><label>Ism</label><input id="inpFirstName" placeholder="Masalan: Azizbek" /></div>
+        <div style="flex:1; min-width:200px;"><label>Familiya</label><input id="inpLastName" placeholder="Masalan: Karimov" /></div>
       </div>
       <button class="success" id="btnStartQuiz">Testni boshlash</button>
       <div id="regError" class="msg-err"></div>
     </div>
 
-    <!-- TRANSITION -->
     <div class="card hidden" id="screenTransition">
       <h2>Keyingi bosqichga o‘tish</h2>
       <p id="transitionText">5 soniyadan so‘ng keyingi bosqich boshlanadi...</p>
       <div class="timer" id="transitionTimer">5s</div>
     </div>
 
-    <!-- QUIZ -->
     <div class="card hidden" id="screenQuiz">
       <div class="space-between" style="margin-bottom:12px;">
-        <div>
-          <span class="badge" id="quizLevelBadge">EASY</span>
-          <span id="quizProgress" style="margin-left:8px; color:var(--muted);">1 / 1</span>
-        </div>
+        <div><span class="badge" id="quizLevelBadge">EASY</span><span id="quizProgress" style="margin-left:8px; color:var(--muted);">1 / 7</span></div>
         <div class="timer" id="quizTimer">15s</div>
       </div>
       <h3 id="quizQuestion">Savol matni</h3>
       <div id="quizOptions" style="margin-top:12px;"></div>
     </div>
 
-    <!-- RESULT -->
     <div class="card hidden" id="screenResult">
       <h2>Test yakunlandi!</h2>
       <p id="resultSummary"></p>
       <div id="tgSendStatus" class="msg-ok"></div>
     </div>
 
-    <!-- ADMIN LOGIN -->
     <div class="card hidden" id="screenAdminLogin">
       <h2>Admin kirish</h2>
       <div class="row" style="margin-bottom:10px;">
-        <div style="flex:1; min-width:200px;">
-          <label>Login</label>
-          <input id="adminLogin" type="text" autocomplete="username" spellcheck="false" onpaste="return true" oncopy="return true" oncut="return true" />
-        </div>
-        <div style="flex:1; min-width:200px;">
-          <label>Parol</label>
-          <input id="adminPass" type="password" autocomplete="current-password" spellcheck="false" onpaste="return true" oncopy="return true" oncut="return true" />
-        </div>
+        <div style="flex:1; min-width:200px;"><label>Login</label><input id="adminLogin" type="text" autocomplete="username" /></div>
+        <div style="flex:1; min-width:200px;"><label>Parol</label><input id="adminPass" type="password" autocomplete="current-password" /></div>
       </div>
       <button id="btnAdminLogin">Kirish</button>
       <div id="adminLoginError" class="msg-err"></div>
     </div>
 
-    <!-- ADMIN PANEL -->
     <div class="card hidden" id="screenAdminPanel">
       <div class="space-between" style="margin-bottom:14px;">
         <h2>Admin panel</h2>
         <div class="row">
           <button class="success" id="btnExportCsv">Excelga eksport (.csv)</button>
           <button class="danger" id="btnClearResults">Natijalarni tozalash</button>
+          <button class="secondary" id="btnResetQuestions">Standart 21 savolni tiklash</button>
           <button class="secondary" id="btnAdminLogout">Chiqish</button>
         </div>
       </div>
@@ -218,20 +133,16 @@
           <option value="medium">Medium (20s)</option>
           <option value="hard">Hard (25s)</option>
         </select>
-        <input id="newQ" placeholder="Savol matni" style="flex:1;" onpaste="return true" oncopy="return true" />
+        <input id="newQ" placeholder="Savol matni" style="flex:1;" />
       </div>
       <div class="row" style="margin-bottom:8px;">
-        <input id="opt0" placeholder="Variant 1" onpaste="return true" oncopy="return true" />
-        <input id="opt1" placeholder="Variant 2" onpaste="return true" oncopy="return true" />
-        <input id="opt2" placeholder="Variant 3" onpaste="return true" oncopy="return true" />
-        <input id="opt3" placeholder="Variant 4" onpaste="return true" oncopy="return true" />
+        <input id="opt0" placeholder="Variant 1" /><input id="opt1" placeholder="Variant 2" />
+        <input id="opt2" placeholder="Variant 3" /><input id="opt3" placeholder="Variant 4" />
       </div>
       <div class="row" style="margin-bottom:18px;">
         <select id="correctIdx" style="max-width:220px;">
-          <option value="0">To‘g‘ri javob: Variant 1</option>
-          <option value="1">To‘g‘ri javob: Variant 2</option>
-          <option value="2">To‘g‘ri javob: Variant 3</option>
-          <option value="3">To‘g‘ri javob: Variant 4</option>
+          <option value="0">To‘g‘ri javob: Variant 1</option><option value="1">To‘g‘ri javob: Variant 2</option>
+          <option value="2">To‘g‘ri javob: Variant 3</option><option value="3">To‘g‘ri javob: Variant 4</option>
         </select>
         <button id="btnAddQuestion">Savol qo‘shish</button>
       </div>
@@ -239,586 +150,251 @@
       <div class="space-between" style="margin-bottom:8px;">
         <h3 style="margin:0;">Savollar ro‘yxati (<span id="questionsCount">0</span>)</h3>
         <select id="filterLevel" style="max-width:180px;">
-          <option value="all">Barcha bosqichlar</option>
-          <option value="easy">Easy</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard</option>
+          <option value="all">Barcha bosqichlar</option><option value="easy">Easy</option>
+          <option value="medium">Medium</option><option value="hard">Hard</option>
         </select>
       </div>
       <div style="overflow-x:auto; margin-bottom:20px;">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Bosqich</th>
-              <th>Savol</th>
-              <th>To‘g‘ri javob</th>
-              <th>Amal</th>
-            </tr>
-          </thead>
-          <tbody id="questionsBody"></tbody>
-        </table>
+        <table><thead><tr><th>#</th><th>Bosqich</th><th>Savol</th><th>To‘g‘ri javob</th><th>Amal</th></tr></thead><tbody id="questionsBody"></tbody></table>
       </div>
 
       <h3>Barcha natijalar jadvali</h3>
       <div style="overflow-x:auto; margin-bottom:18px;">
-        <table>
-          <thead>
-            <tr>
-              <th>O‘rin</th>
-              <th>Xodim</th>
-              <th>TG ID</th>
-              <th>Ishlagani / Ball</th>
-              <th>Vaqt</th>
-              <th>Sana / Vaqt</th>
-            </tr>
-          </thead>
-          <tbody id="resultsBody"></tbody>
-        </table>
+        <table><thead><tr><th>O‘rin</th><th>Xodim</th><th>TG ID</th><th>Ishlagani / Ball</th><th>Vaqt</th><th>Sana / Vaqt</th></tr></thead><tbody id="resultsBody"></tbody></table>
       </div>
 
       <h3>Bloklangan ishtirokchilar (1 martalik kirish)</h3>
       <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Kalit</th>
-              <th>Xodim</th>
-              <th>Amal</th>
-            </tr>
-          </thead>
-          <tbody id="locksBody"></tbody>
-        </table>
+        <table><thead><tr><th>Kalit</th><th>Xodim</th><th>Amal</th></tr></thead><tbody id="locksBody"></tbody></table>
       </div>
     </div>
   </div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
-    const ADMIN_CREDS = {
-      login: "acerjonbek",
-      pass: "7*oykQRu5ETd5cUJ"
-    };
-
+    const ADMIN_CREDS = { login: "acerjonbek", pass: "7*oykQRu5ETd5cUJ" };
     const LEVEL_TIMERS = { easy: 15, medium: 20, hard: 25 };
     const LEVELS = ["easy", "medium", "hard"];
-
     const STORAGE_KEYS = {
-      questions: "cyber_quiz_questions_v2",
+      questions: "cyber_quiz_questions_v3",
       results: "cyber_quiz_results_v2",
       locks: "cyber_quiz_locks_v2",
       deviceId: "cyber_quiz_device_id_v1"
     };
 
     const DEFAULT_QUESTIONS = [
-      { id: "e1", level: "easy", q: "Kuchli parol qanday bo‘lishi kerak?", opts: ["123456", "Kamida 12 belgi, harf, raqam va belgi", "Tug‘ilgan sana", "Ismingiz"], correct: 1 },
-      { id: "m1", level: "medium", q: "Fishing xatni qanday aniqlash mumkin?", opts: ["Shubhali havola va shoshilinch talab", "Rasmiy logotip borligi", "O‘zbekcha yozilgani", "Tushlik vaqtida kelgani"], correct: 0 },
-      { id: "h1", level: "hard", q: "2FA (ikki faktorli autentifikatsiya) da eng xavfsiz usul qaysi?", opts: ["SMS kod", "Authenticator ilovasi / aparat kalit", "Email kod", "Xavfsizlik savoli"], correct: 1 }
+      { id: "e1", level: "easy", q: "Kuchli parol qanday bo‘lishi kerak?", opts: ["Oddiy raqamlar ketma-ketligi", "Tug‘ilgan sana yoki ism-familiya", "Murakkab belgilar aralashmasi", "Bo‘sh joylardan iborat matn"], correct: 2 },
+      { id: "e2", level: "easy", q: "Monitorga yopishtirilgan stikerda parol yozib qo‘yish qanday oqibatlarga olib keladi?", opts: ["Begonalar parolni ko‘rib qolishi", "Tizimga tezroq kirish imkoni", "Parolning o‘z-o‘zidan eskishi", "Pochta qutisining bloklanishi"], correct: 0 },
+      { id: "e3", level: "easy", q: "Xodimlarning kibersavodxonligini oshirishning asosiy maqsadi nima?", opts: ["Kompyuterlarni kamroq ishlatish", "Barcha tashqi saytlarni yopish", "Faqat IT bo‘limini tayyorlash", "Xavfni oldindan payqash odati"], correct: 3 },
+      { id: "e4", level: "easy", q: "Ish joyidan qisqa muddatga chiqib ketganda nima qilish kerak?", opts: ["Ekranni bloklash (Win+L)", "Monitorni o‘chirib qo‘yish", "Brauzer oynasini yig‘ish", "Sichqonchani chetga surish"], correct: 0 },
+      { id: "e5", level: "easy", q: "Korporativ akkaunt parolini kim bilan bo‘lishish mumkin?", opts: ["Yaqin hamkasb bilan", "Bo‘lim boshlig‘i bilan", "Hech kim bilan bo‘lishilmaydi", "Navbatchi operator bilan"], correct: 2 },
+      { id: "e6", level: "easy", q: "Jamoat Wi-Fi tarmog‘ida ishlaganda nimadan ehtiyot bo‘lish kerak?", opts: ["Ekran yorqinligidan", "Shifrlanmagan ulanishdan", "Klaviatura shovqinidan", "Tizim soatining farqidan"], correct: 1 },
+      { id: "e7", level: "easy", q: "USB fleshkani kompyuterga ulashdan oldin nima tavsiya etiladi?", opts: ["Antivirus bilan tekshirish", "Nomini o‘zgartirish", "Jild yaratib ko‘rish", "Tez formatlash"], correct: 0 },
+
+      { id: "m1", level: "medium", q: "Fishing xatni qanday aniqlash mumkin?", opts: ["Rasmiy logotip borligidan", "Shubhali havola va bosimdan", "O‘zbekcha yozilganidan", "Kunduzi yuborilganidan"], correct: 1 },
+      { id: "m2", level: "medium", q: "Messengerda hamkasbingiz nomidan shubhali .apk yoki noma’lum fayl kelsa nima qilasiz?", opts: ["Guruhga tashlab sinayman", "Kengaytmasini o‘zgartiraman", "Boshqa kanalda tekshiraman", "Darhol o‘rnatib ko‘raman"], correct: 2 },
+      { id: "m3", level: "medium", q: "Havola matnida \"Ichki portal\" yozilgan, lekin ustiga borganda boshqa manzil ko‘rinsa nima qilinadi?", opts: ["Bosmasdan xavfsizlikka berish", "Bosib sahifani tez yopish", "Parol kiritib tekshirish", "Tarixni tozalab tashlash"], correct: 0 },
+      { id: "m4", level: "medium", q: "Kompyuterda fayllar shifrlanib, to‘lov talab qilinsa, eng birinchi tezkor harakat qaysi?", opts: ["Shaxsiy bulutga ko‘chirish", "Fayllarni o‘chirib tashlash", "3 marta qayta yoqish", "Tarmoqdan uzib ITga xabar"], correct: 3 },
+      { id: "m5", level: "medium", q: "Printerda begona yoki maxfiy hujjat chiqib qolsa, qanday yo‘l tutish to‘g‘ri?", opts: ["Egasiga yoki mas’ulga berish", "Stol ustida qoldirish", "Telefonga rasmga olish", "Oddiy axlatga tashlash"], correct: 0 },
+      { id: "m6", level: "medium", q: "Brauzerda parollarni saqlash funksiyasining asosiy xavfi nimada?", opts: ["Sahifalar sekin ochiladi", "Qurilma qo‘lga o‘tsa ochiladi", "Kesh hajmi kattalashadi", "Cookie fayllar o‘chadi"], correct: 1 },
+      { id: "m7", level: "medium", q: "Ikki faktorli autentifikatsiyada (2FA) qaysi usul SMS koddan ko‘ra xavfsizroq?", opts: ["Xavfsizlik savoli javobi", "E-pochta tasdiq kodi", "Authenticator ilovasi", "Yashirin pin-kod"], correct: 2 },
+
+      { id: "h1", level: "hard", q: "2FA (ikki faktorli autentifikatsiya) da SIM-swapping hujumidan qanday himoyalaniladi?", opts: ["SMS kodni faollashtirish", "Apparat kalit / TOTP ilova", "Parolni har kun almashtirish", "Brauzer tarixini yashirish"], correct: 1 },
+      { id: "h2", level: "hard", q: "Korporativ tarmoqda zero-day zaiflik aniqlanganda eng to‘g‘ri yondashuv qaysi?", opts: ["Patch chiqquncha segmentlash", "Antivirusni vaqtincha o‘chirish", "Loglarni yozmaslikka o‘tish", "Barcha portlarni ochiq qoldirish"], correct: 0 },
+      { id: "h3", level: "hard", q: "Tashkilotda axborot xavfsizligi insidenti yuz berganda kimlarning muvofiqlashgan ishi hal qiluvchi ahamiyatga ega?", opts: ["Faqat bitta xodimning", "Tashqi sayt adminining", "Xodim, IT va rahbariyatning", "Hech kimning aralashmasligi"], correct: 2 },
+      { id: "h4", level: "hard", q: "Phishing simulyatsiyasida xodim ma’lumot kiritsa, keyingi bosqichda nima qilinishi kerak?", opts: ["Jurnalni darhol o‘chirish", "Maqsadli trening va 2FA tekshiruv", "Hisobni butunlay o‘chirish", "Hodisani e’tiborsiz qoldirish"], correct: 1 },
+      { id: "h5", level: "hard", q: "Least privilege (eng kam vakolat) tamoyili nimani ta’minlaydi?", opts: ["Admin huquqini hamma berish", "Faqat zaruriy ruxsat berish", "Parolsiz kirishni yoqish", "Barcha fayllarni ochiq qilish"], correct: 1 },
+      { id: "h6", level: "hard", q: "DNS spoofing (kesh zaharlanishi) xavfini kamaytirishga nima yordam beradi?", opts: ["DNSSEC va ishonchli resolver", "Hosts faylini o‘chirish", "HTTP protokolidan foydalanish", "Keshni o‘chirib qo‘yish"], correct: 0 },
+      { id: "h7", level: "hard", q: "Zaxira nusxalar (backup) uchun 3-2-1 qoidasining muhim jihati nimada?", opts: ["Faqat bitta nusxa saqlash", "Barcha nusxani bir diskda tutish", "Alohida va offline nusxa bo‘lishi", "Parolsiz bulutga yuklash"], correct: 2 }
     ];
 
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-    function saveJson(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
+    function loadJson(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } }
+    function saveJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function escapeHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function formatDuration(sec) {
-      const s = Number(sec);
-      if (!Number.isFinite(s) || s < 0) return "—";
-      const mins = Math.floor(s / 60);
-      const rem = (s % 60).toFixed(1).replace(/\.0$/, "");
-      return mins > 0 ? `${mins}m ${rem}s` : `${rem}s`;
+      const s = Number(sec); if (!Number.isFinite(s) || s < 0) return "—";
+      const m = Math.floor(s / 60), r = (s % 60).toFixed(1).replace(/\.0$/, "");
+      return m > 0 ? `${m}m ${r}s` : `${r}s`;
     }
-
     function getDeviceId() {
       let id = localStorage.getItem(STORAGE_KEYS.deviceId);
-      if (!id) {
-        id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
-        localStorage.setItem(STORAGE_KEYS.deviceId, id);
-      }
+      if (!id) { id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36); localStorage.setItem(STORAGE_KEYS.deviceId, id); }
       return id;
     }
+    if (!localStorage.getItem(STORAGE_KEYS.questions)) saveJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
 
-    if (!localStorage.getItem(STORAGE_KEYS.questions)) {
-      saveJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
-    }
-
-    let isAdminAuthenticated = false;
-    let currentUser = null;
-    let currentAttemptId = null;
-    let levelIdx = 0;
-    let qIdx = 0;
-    let score = 0;
-    let totalAnswered = 0;
-    let totalTimeSpentSec = 0;
-    let questionStartTime = 0;
-    let timerInterval = null;
-    let transitionInterval = null;
+    let isAdminAuthenticated = false, currentUser = null, currentAttemptId = null;
+    let levelIdx = 0, qIdx = 0, score = 0, totalAnswered = 0, totalTimeSpentSec = 0, questionStartTime = 0;
+    let timerInterval = null, transitionInterval = null;
 
     const screens = {
-      register: document.getElementById("screenRegister"),
-      transition: document.getElementById("screenTransition"),
-      quiz: document.getElementById("screenQuiz"),
-      result: document.getElementById("screenResult"),
-      adminLogin: document.getElementById("screenAdminLogin"),
-      adminPanel: document.getElementById("screenAdminPanel")
+      register: document.getElementById("screenRegister"), transition: document.getElementById("screenTransition"),
+      quiz: document.getElementById("screenQuiz"), result: document.getElementById("screenResult"),
+      adminLogin: document.getElementById("screenAdminLogin"), adminPanel: document.getElementById("screenAdminPanel")
     };
-
     function showScreen(name) {
-      if (name === "adminPanel" && !isAdminAuthenticated) {
-        name = "adminLogin";
-      }
+      if (name === "adminPanel" && !isAdminAuthenticated) name = "adminLogin";
       Object.values(screens).forEach(el => el.classList.add("hidden"));
       screens[name].classList.remove("hidden");
     }
-
-    function clearTimers() {
-      if (timerInterval) clearInterval(timerInterval);
-      if (transitionInterval) clearInterval(transitionInterval);
-      timerInterval = null;
-      transitionInterval = null;
+    function clearTimers() { clearInterval(timerInterval); clearInterval(transitionInterval); timerInterval = transitionInterval = null; }
+    function normalizeName(f, l) { return `${f} ${l}`.trim().toLowerCase().replace(/\s+/g, " "); }
+    function getTgUserId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.id) : "browser"; }
+    function findExistingLock(nameKey, tgId, devId) {
+      return loadJson(STORAGE_KEYS.locks, []).find(l => l.nameKey === nameKey || l.deviceId === devId || (tgId !== "browser" && l.tgUserId === tgId));
     }
-
-    function normalizeName(first, last) {
-      return `${first} ${last}`.trim().toLowerCase().replace(/\s+/g, " ");
-    }
-
-    function getTgUserId() {
-      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user
-        ? String(tg.initDataUnsafe.user.id)
-        : "browser";
-    }
-
-    function findExistingLock(fullNameNorm, tgUserId, deviceId) {
-      const locks = loadJson(STORAGE_KEYS.locks, []);
-      return locks.find(l =>
-        l.nameKey === fullNameNorm ||
-        l.deviceId === deviceId ||
-        (tgUserId !== "browser" && l.tgUserId === tgUserId)
-      );
-    }
-
-    function sortResults(results) {
-      return [...results].sort((a, b) => {
-        // 1-omil: to'g'ri javoblar soni (yuqori -> past)
-        if ((b.score || 0) !== (a.score || 0)) {
-          return (b.score || 0) - (a.score || 0);
-        }
-        // 2-omil: vaqt (kam vaqt sarflagan -> yuqori)
-        const timeA = Number.isFinite(Number(a.durationSec)) ? Number(a.durationSec) : Number.POSITIVE_INFINITY;
-        const timeB = Number.isFinite(Number(b.durationSec)) ? Number(b.durationSec) : Number.POSITIVE_INFINITY;
-        return timeA - timeB;
-      });
+    function sortResults(res) {
+      return [...res].sort((a, b) => (b.score || 0) - (a.score || 0) || (Number(a.durationSec) || Infinity) - (Number(b.durationSec) || Infinity));
     }
 
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
-      const first = document.getElementById("inpFirstName").value.trim();
-      const last = document.getElementById("inpLastName").value.trim();
-      const errEl = document.getElementById("regError");
-      errEl.textContent = "";
-
-      if (!first || !last) {
-        errEl.textContent = "Iltimos, ism va familiyani to‘liq kiriting.";
-        return;
-      }
-
-      const nameKey = normalizeName(first, last);
-      const tgUserId = getTgUserId();
-      const deviceId = getDeviceId();
-
-      if (findExistingLock(nameKey, tgUserId, deviceId)) {
-        errEl.textContent = "Siz ushbu testni allaqachon topshirgansiz. Qayta kirish mumkin emas.";
-        return;
-      }
-
+      const first = document.getElementById("inpFirstName").value.trim(), last = document.getElementById("inpLastName").value.trim();
+      const errEl = document.getElementById("regError"); errEl.textContent = "";
+      if (!first || !last) { errEl.textContent = "Iltimos, ism va familiyani to‘liq kiriting."; return; }
+      const nameKey = normalizeName(first, last), tgUserId = getTgUserId(), deviceId = getDeviceId();
+      if (findExistingLock(nameKey, tgUserId, deviceId)) { errEl.textContent = "Siz ushbu testni allaqachon topshirgansiz."; return; }
       const locks = loadJson(STORAGE_KEYS.locks, []);
-      locks.push({
-        key: `${nameKey} | ${deviceId}`,
-        nameKey,
-        displayName: `${first} ${last}`,
-        tgUserId,
-        deviceId,
-        lockedAt: new Date().toISOString()
-      });
+      locks.push({ nameKey, displayName: `${first} ${last}`, tgUserId, deviceId, lockedAt: new Date().toISOString() });
       saveJson(STORAGE_KEYS.locks, locks);
-
       currentUser = { first, last, fullName: `${first} ${last}`, tgUserId, deviceId };
       currentAttemptId = "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      levelIdx = 0;
-      qIdx = 0;
-      score = 0;
-      totalAnswered = 0;
-      totalTimeSpentSec = 0;
-      startLevel(levelIdx);
+      levelIdx = qIdx = score = totalAnswered = totalTimeSpentSec = 0;
+      startLevel(0);
     });
 
     function startLevel(idx) {
-      clearTimers();
-      levelIdx = idx;
-      qIdx = 0;
-      const level = LEVELS[levelIdx];
-      const questions = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS).filter(q => q.level === level);
-
-      if (questions.length === 0) {
-        if (levelIdx + 1 < LEVELS.length) runTransition(levelIdx + 1);
-        else finishQuiz();
-        return;
-      }
-      showScreen("quiz");
-      renderQuestion(questions);
+      clearTimers(); levelIdx = idx; qIdx = 0;
+      const qs = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS).filter(q => q.level === LEVELS[levelIdx]);
+      if (!qs.length) { levelIdx + 1 < LEVELS.length ? runTransition(levelIdx + 1) : finishQuiz(); return; }
+      showScreen("quiz"); renderQuestion(qs);
     }
-
     function recordQuestionTime(maxSec) {
       if (!questionStartTime) return;
-      const elapsed = Math.min((Date.now() - questionStartTime) / 1000, maxSec);
-      totalTimeSpentSec += Math.max(0, elapsed);
+      totalTimeSpentSec += Math.max(0, Math.min((Date.now() - questionStartTime) / 1000, maxSec));
       questionStartTime = 0;
     }
-
-    function renderQuestion(levelQuestions) {
+    function renderQuestion(qs) {
       clearTimers();
-      const level = LEVELS[levelIdx];
-      const qObj = levelQuestions[qIdx];
-      if (!qObj) {
-        if (levelIdx + 1 < LEVELS.length) runTransition(levelIdx + 1);
-        else finishQuiz();
-        return;
-      }
-
-      const maxSec = LEVEL_TIMERS[level];
-      questionStartTime = Date.now();
-
+      const level = LEVELS[levelIdx], qObj = qs[qIdx];
+      if (!qObj) { levelIdx + 1 < LEVELS.length ? runTransition(levelIdx + 1) : finishQuiz(); return; }
+      const maxSec = LEVEL_TIMERS[level]; questionStartTime = Date.now();
       document.getElementById("quizLevelBadge").textContent = level.toUpperCase();
-      document.getElementById("quizProgress").textContent = `${qIdx + 1} / ${levelQuestions.length}`;
+      document.getElementById("quizProgress").textContent = `${qIdx + 1} / ${qs.length}`;
       document.getElementById("quizQuestion").textContent = qObj.q;
-
-      const optsEl = document.getElementById("quizOptions");
-      optsEl.innerHTML = "";
+      const optsEl = document.getElementById("quizOptions"); optsEl.innerHTML = "";
       qObj.opts.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "option";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => {
-          recordQuestionTime(maxSec);
-          totalAnswered++;
-          if (i === qObj.correct) score++;
-          nextQuestion(levelQuestions);
-        });
+        const btn = document.createElement("button"); btn.className = "option"; btn.textContent = opt;
+        btn.addEventListener("click", () => { recordQuestionTime(maxSec); totalAnswered++; if (i === qObj.correct) score++; nextQuestion(qs); });
         optsEl.appendChild(btn);
       });
-
-      let left = maxSec;
-      const timerEl = document.getElementById("quizTimer");
-      timerEl.textContent = `${left}s`;
-
+      let left = maxSec; const timerEl = document.getElementById("quizTimer"); timerEl.textContent = `${left}s`;
       timerInterval = setInterval(() => {
-        left--;
-        timerEl.textContent = `${left}s`;
-        if (left <= 0) {
-          clearInterval(timerInterval);
-          recordQuestionTime(maxSec);
-          totalAnswered++;
-          nextQuestion(levelQuestions);
-        }
+        left--; timerEl.textContent = `${left}s`;
+        if (left <= 0) { clearInterval(timerInterval); recordQuestionTime(maxSec); totalAnswered++; nextQuestion(qs); }
       }, 1000);
     }
-
-    function nextQuestion(levelQuestions) {
-      clearTimers();
-      qIdx++;
-      if (qIdx < levelQuestions.length) renderQuestion(levelQuestions);
-      else if (levelIdx + 1 < LEVELS.length) runTransition(levelIdx + 1);
-      else finishQuiz();
-    }
-
+    function nextQuestion(qs) { clearTimers(); qIdx++; if (qIdx < qs.length) renderQuestion(qs); else if (levelIdx + 1 < LEVELS.length) runTransition(levelIdx + 1); else finishQuiz(); }
     function runTransition(nextIdx) {
-      clearTimers();
-      showScreen("transition");
-      let sec = 5;
-      const nextName = LEVELS[nextIdx].toUpperCase();
-      document.getElementById("transitionText").textContent = `Keyingi bosqich: ${nextName}`;
-      const el = document.getElementById("transitionTimer");
-      el.textContent = `${sec}s`;
-
-      transitionInterval = setInterval(() => {
-        sec--;
-        el.textContent = `${sec}s`;
-        if (sec <= 0) {
-          clearInterval(transitionInterval);
-          startLevel(nextIdx);
-        }
-      }, 1000);
+      clearTimers(); showScreen("transition"); let sec = 5;
+      document.getElementById("transitionText").textContent = `Keyingi bosqich: ${LEVELS[nextIdx].toUpperCase()}`;
+      const el = document.getElementById("transitionTimer"); el.textContent = `${sec}s`;
+      transitionInterval = setInterval(() => { sec--; el.textContent = `${sec}s`; if (sec <= 0) { clearInterval(transitionInterval); startLevel(nextIdx); } }, 1000);
     }
-
     function finishQuiz() {
       clearTimers();
       const durationSec = Number(totalTimeSpentSec.toFixed(1));
       const results = loadJson(STORAGE_KEYS.results, []);
-      const record = {
-        attemptId: currentAttemptId,
-        name: currentUser.fullName,
-        tgUserId: currentUser.tgUserId,
-        score,
-        total: totalAnswered,
-        durationSec,
-        date: new Date().toLocaleString("uz-UZ")
-      };
-
-      if (!results.some(r => r.attemptId === record.attemptId)) {
-        results.push(record);
-        saveJson(STORAGE_KEYS.results, results);
-      }
-
+      const record = { attemptId: currentAttemptId, name: currentUser.fullName, tgUserId: currentUser.tgUserId, score, total: totalAnswered, durationSec, date: new Date().toLocaleString("uz-UZ") };
+      if (!results.some(r => r.attemptId === record.attemptId)) { results.push(record); saveJson(STORAGE_KEYS.results, results); }
       showScreen("result");
-      document.getElementById("resultSummary").textContent =
-        `${record.name} — To‘g‘ri javob: ${record.score} / ${record.total} | Sarflangan vaqt: ${formatDuration(record.durationSec)}`;
-
+      document.getElementById("resultSummary").textContent = `${record.name} — To‘g‘ri javob: ${record.score} / ${record.total} | Vaqt: ${formatDuration(record.durationSec)}`;
       const tgStatus = document.getElementById("tgSendStatus");
-      if (tg && typeof tg.sendData === "function") {
-        try {
-          tg.sendData(JSON.stringify(record));
-          tgStatus.textContent = "Natija Telegram botga yuborildi.";
-        } catch {
-          tgStatus.textContent = "Natija lokal bazaga saqlandi.";
-        }
-      } else {
-        tgStatus.textContent = "Natija lokal bazaga saqlandi (brauzer rejimi).";
-      }
+      if (tg && typeof tg.sendData === "function") { try { tg.sendData(JSON.stringify(record)); tgStatus.textContent = "Natija Telegram botga yuborildi."; } catch { tgStatus.textContent = "Natija lokal bazaga saqlandi."; } }
+      else tgStatus.textContent = "Natija lokal bazaga saqlandi (brauzer rejimi).";
     }
 
-    document.getElementById("btnShowQuiz").addEventListener("click", () => {
-      if (!screens.result.classList.contains("hidden")) return;
-      if (!currentUser) showScreen("register");
-      else showScreen("quiz");
-    });
-
-    document.getElementById("btnShowAdmin").addEventListener("click", () => {
-      clearTimers();
-      if (isAdminAuthenticated) {
-        renderAdminTables();
-        showScreen("adminPanel");
-      } else {
-        showScreen("adminLogin");
-      }
-    });
-
+    document.getElementById("btnShowQuiz").addEventListener("click", () => { if (!screens.result.classList.contains("hidden")) return; showScreen(currentUser ? "quiz" : "register"); });
+    document.getElementById("btnShowAdmin").addEventListener("click", () => { clearTimers(); if (isAdminAuthenticated) { renderAdminTables(); showScreen("adminPanel"); } else showScreen("adminLogin"); });
     document.getElementById("btnAdminLogin").addEventListener("click", () => {
-      const login = document.getElementById("adminLogin").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      const err = document.getElementById("adminLoginError");
-
-      if (login === ADMIN_CREDS.login && pass === ADMIN_CREDS.pass) {
-        isAdminAuthenticated = true;
-        err.textContent = "";
-        renderAdminTables();
-        showScreen("adminPanel");
-      } else {
-        isAdminAuthenticated = false;
-        err.textContent = "Login yoki parol noto‘g‘ri.";
-      }
+      const login = document.getElementById("adminLogin").value.trim(), pass = document.getElementById("adminPass").value, err = document.getElementById("adminLoginError");
+      if (login === ADMIN_CREDS.login && pass === ADMIN_CREDS.pass) { isAdminAuthenticated = true; err.textContent = ""; renderAdminTables(); showScreen("adminPanel"); }
+      else { isAdminAuthenticated = false; err.textContent = "Login yoki parol noto‘g‘ri."; }
     });
-
-    document.getElementById("btnAdminLogout").addEventListener("click", () => {
-      isAdminAuthenticated = false;
-      document.getElementById("adminLogin").value = "";
-      document.getElementById("adminPass").value = "";
-      showScreen("register");
-    });
+    document.getElementById("btnAdminLogout").addEventListener("click", () => { isAdminAuthenticated = false; showScreen("register"); });
 
     document.getElementById("btnAddQuestion").addEventListener("click", () => {
       if (!isAdminAuthenticated) return;
-      const level = document.getElementById("newLevel").value;
-      const q = document.getElementById("newQ").value.trim();
-      const opts = [
-        document.getElementById("opt0").value.trim(),
-        document.getElementById("opt1").value.trim(),
-        document.getElementById("opt2").value.trim(),
-        document.getElementById("opt3").value.trim()
-      ];
+      const level = document.getElementById("newLevel").value, q = document.getElementById("newQ").value.trim();
+      const opts = [0,1,2,3].map(i => document.getElementById("opt"+i).value.trim());
       const correct = Number(document.getElementById("correctIdx").value);
-      if (!q || opts.some(o => !o)) {
-        alert("Savol va barcha 4 ta variantni kiriting.");
-        return;
-      }
-      const questions = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
-      questions.push({ id: "q_" + Date.now(), level, q, opts, correct });
-      saveJson(STORAGE_KEYS.questions, questions);
-      document.getElementById("newQ").value = "";
-      ["opt0","opt1","opt2","opt3"].forEach(id => document.getElementById(id).value = "");
+      if (!q || opts.some(o => !o)) { alert("Savol va 4 ta variantni kiriting."); return; }
+      const qs = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
+      qs.push({ id: "q_" + Date.now(), level, q, opts, correct });
+      saveJson(STORAGE_KEYS.questions, qs);
+      document.getElementById("newQ").value = ""; [0,1,2,3].forEach(i => document.getElementById("opt"+i).value = "");
       renderQuestionsTable();
-      alert("Savol qo‘shildi.");
     });
-
+    document.getElementById("btnResetQuestions").addEventListener("click", () => {
+      if (!isAdminAuthenticated) return;
+      if (confirm("Standart 21 ta savolni tiklaysizmi?")) { saveJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS); renderQuestionsTable(); }
+    });
     document.getElementById("filterLevel").addEventListener("change", renderQuestionsTable);
 
     document.getElementById("btnExportCsv").addEventListener("click", () => {
       if (!isAdminAuthenticated) return;
       const sorted = sortResults(loadJson(STORAGE_KEYS.results, []));
       const headers = ["O‘rin", "Xodim", "Telegram ID", "Ball", "Jami savol", "Vaqt (soniya)", "Sana / Vaqt"];
-      const sep = ";";
-      const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-
-      const rows = [
-        headers.map(escapeCsv).join(sep),
-        ...sorted.map((r, i) => {
-          const rankLabel = i < 3 ? `${i + 1}-o‘rin` : "—";
-          return [
-            rankLabel,
-            r.name,
-            r.tgUserId,
-            r.score,
-            r.total,
-            Number.isFinite(Number(r.durationSec)) ? r.durationSec : "",
-            r.date
-          ].map(escapeCsv).join(sep);
-        })
-      ];
-
-      const csvContent = "\uFEFF" + rows.join("\r\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `cyber_hygiene_results_${new Date().toISOString().slice(0,10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [headers.map(esc).join(";"), ...sorted.map((r, i) => [i < 3 ? `${i+1}-o‘rin` : "—", r.name, r.tgUserId, r.score, r.total, r.durationSec ?? "", r.date].map(esc).join(";"))];
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "cyber_hygiene_results.csv"; a.click(); URL.revokeObjectURL(url);
     });
-
-    document.getElementById("btnClearResults").addEventListener("click", () => {
-      if (!isAdminAuthenticated) return;
-      if (confirm("Barcha natijalarni o‘chirmoqchimisiz?")) {
-        saveJson(STORAGE_KEYS.results, []);
-        renderAdminTables();
-      }
-    });
+    document.getElementById("btnClearResults").addEventListener("click", () => { if (isAdminAuthenticated && confirm("Barcha natijalarni o‘chirmoqchimisiz?")) { saveJson(STORAGE_KEYS.results, []); renderAdminTables(); } });
 
     function renderQuestionsTable() {
       const filter = document.getElementById("filterLevel").value;
-      const allQuestions = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
-      const filtered = filter === "all" ? allQuestions : allQuestions.filter(q => q.level === filter);
-
+      const qs = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
+      const filtered = filter === "all" ? qs : qs.filter(q => q.level === filter);
       document.getElementById("questionsCount").textContent = String(filtered.length);
-      const qbody = document.getElementById("questionsBody");
-      qbody.innerHTML = "";
-
+      const qbody = document.getElementById("questionsBody"); qbody.innerHTML = "";
       filtered.forEach((q, i) => {
-        const correctText = q.opts && q.opts[q.correct] !== undefined ? q.opts[q.correct] : "";
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${i + 1}</td>
-          <td><span class="badge">${escapeHtml(String(q.level || "").toUpperCase())}</span></td>
-          <td>${escapeHtml(q.q)}</td>
-          <td>${escapeHtml(correctText)}</td>
-          <td><button class="danger" data-del-q="${escapeHtml(q.id)}">O‘chirish</button></td>
-        `;
+        tr.innerHTML = `<td>${i+1}</td><td><span class="badge">${escapeHtml(q.level.toUpperCase())}</span></td><td>${escapeHtml(q.q)}</td><td>${escapeHtml(q.opts[q.correct] ?? "")}</td><td><button class="danger" data-del-q="${escapeHtml(q.id)}">O‘chirish</button></td>`;
         qbody.appendChild(tr);
       });
-
-      qbody.querySelectorAll("button[data-del-q]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-del-q");
-          const updated = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS).filter(q => q.id !== id);
-          saveJson(STORAGE_KEYS.questions, updated);
-          renderQuestionsTable();
-        });
-      });
+      qbody.querySelectorAll("button[data-del-q]").forEach(btn => btn.addEventListener("click", () => {
+        saveJson(STORAGE_KEYS.questions, loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS).filter(q => q.id !== btn.dataset.delQ));
+        renderQuestionsTable();
+      }));
     }
-
     function renderAdminTables() {
       if (!isAdminAuthenticated) return;
       renderQuestionsTable();
-
       const sorted = sortResults(loadJson(STORAGE_KEYS.results, []));
-
-      // Top 3 podium
-      const podiumEl = document.getElementById("top3Podium");
-      podiumEl.innerHTML = "";
-      const topLabels = [
-        { cls: "podium-1", title: "1-o‘rin" },
-        { cls: "podium-2", title: "2-o‘rin" },
-        { cls: "podium-3", title: "3-o‘rin" }
-      ];
-      topLabels.forEach((meta, idx) => {
-        const r = sorted[idx];
-        const card = document.createElement("div");
-        card.className = `podium-card ${meta.cls}`;
-        if (r) {
-          card.innerHTML = `
-            <div class="rank-tag">${meta.title}</div>
-            <div><b>${escapeHtml(r.name)}</b></div>
-            <div style="color:var(--muted); font-size:13px; margin-top:4px;">
-              To‘g‘ri: <b>${escapeHtml(r.score)} / ${escapeHtml(r.total)}</b> • Vaqt: <b>${formatDuration(r.durationSec)}</b>
-            </div>
-          `;
-        } else {
-          card.innerHTML = `
-            <div class="rank-tag">${meta.title}</div>
-            <div style="color:var(--muted); font-size:13px;">Hali natija yo‘q</div>
-          `;
-        }
-        podiumEl.appendChild(card);
+      const podium = document.getElementById("top3Podium"); podium.innerHTML = "";
+      ["1-o‘rin", "2-o‘rin", "3-o‘rin"].forEach((title, i) => {
+        const r = sorted[i], d = document.createElement("div"); d.className = `podium-card podium-${i+1}`;
+        d.innerHTML = r ? `<div class="rank-tag">${title}</div><div><b>${escapeHtml(r.name)}</b></div><div style="color:var(--muted);font-size:13px;margin-top:4px;">${escapeHtml(r.score)} / ${escapeHtml(r.total)} • ${formatDuration(r.durationSec)}</div>`
+                        : `<div class="rank-tag">${title}</div><div style="color:var(--muted);font-size:13px;">Hali natija yo‘q</div>`;
+        podium.appendChild(d);
       });
-
-      // Full results table (1-3 highlighted, others show score / total)
-      const tbody = document.getElementById("resultsBody");
-      tbody.innerHTML = "";
+      const tbody = document.getElementById("resultsBody"); tbody.innerHTML = "";
       sorted.forEach((r, i) => {
-        const rankCell = i < 3 ? `<b>${i + 1}-o‘rin</b>` : "—";
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${rankCell}</td>
-          <td>${escapeHtml(r.name)}</td>
-          <td>${escapeHtml(r.tgUserId)}</td>
-          <td>${escapeHtml(r.score)} / ${escapeHtml(r.total)}</td>
-          <td>${formatDuration(r.durationSec)}</td>
-          <td>${escapeHtml(r.date)}</td>
-        `;
+        tr.innerHTML = `<td>${i < 3 ? `<b>${i+1}-o‘rin</b>` : "—"}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.tgUserId)}</td><td>${escapeHtml(r.score)} / ${escapeHtml(r.total)}</td><td>${formatDuration(r.durationSec)}</td><td>${escapeHtml(r.date)}</td>`;
         tbody.appendChild(tr);
       });
-
-      const locks = loadJson(STORAGE_KEYS.locks, []);
-      const lbody = document.getElementById("locksBody");
-      lbody.innerHTML = "";
+      const locks = loadJson(STORAGE_KEYS.locks, []), lbody = document.getElementById("locksBody"); lbody.innerHTML = "";
       locks.forEach((l, i) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${escapeHtml(l.deviceId)}</td>
-          <td>${escapeHtml(l.displayName)}</td>
-          <td><button class="secondary" data-unlock="${i}">Blokdan yechish</button></td>
-        `;
+        tr.innerHTML = `<td>${escapeHtml(l.deviceId)}</td><td>${escapeHtml(l.displayName)}</td><td><button class="secondary" data-unlock="${i}">Blokdan yechish</button></td>`;
         lbody.appendChild(tr);
       });
-
-      lbody.querySelectorAll("button[data-unlock]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-unlock"));
-          const currentLocks = loadJson(STORAGE_KEYS.locks, []);
-          currentLocks.splice(idx, 1);
-          saveJson(STORAGE_KEYS.locks, currentLocks);
-          renderAdminTables();
-        });
-      });
+      lbody.querySelectorAll("button[data-unlock]").forEach(btn => btn.addEventListener("click", () => {
+        const cur = loadJson(STORAGE_KEYS.locks, []); cur.splice(Number(btn.dataset.unlock), 1); saveJson(STORAGE_KEYS.locks, cur); renderAdminTables();
+      }));
     }
   </script>
 </body>
